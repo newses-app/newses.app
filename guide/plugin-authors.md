@@ -91,7 +91,7 @@ export default definePlugin({
 | `storage` | Key-value storage for the instance |
 | `userStorage` | Key-value storage for the user the hook runs for |
 
-- `fetch` reaches only http(s) addresses on hosts an admin approved, within the per-site limits feeds have, never while a site has asked Newses to wait, and not private addresses unless the operator allows them. Redirects are returned, not followed; a refused request rejects with a `TypeError`.
+- `fetch` reaches only http(s) addresses on hosts an admin approved, at most 6 requests to a site at once (from plugin API 0.1.2; 2 before) and each until the hook runs out of time (60 seconds before), never while a site has asked Newses to wait, and not private addresses unless the operator allows them. Redirects are returned, not followed; a refused request rejects with a `TypeError`.
 - Storage keeps JSON values under keys of 1 to 200 characters, each value at most 64 KiB, at most 10,000 keys and 16 MiB per store, optionally expiring after 1 second to 366 days (`ttlSeconds`). `list(prefix, { after, limit })` pages through keys in order. Past a limit, `set` rejects with a `RangeError`.
 
 ## Settings
