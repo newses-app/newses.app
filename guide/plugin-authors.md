@@ -91,13 +91,14 @@ export default definePlugin({
 | `storage` | Key-value storage for the instance |
 | `userStorage` | Key-value storage for the user the hook runs for |
 
-- `fetch` reaches only http(s) addresses on hosts an admin approved, at most 6 requests to a site at once (from plugin API 0.1.2; 2 before) and each until the hook runs out of time (60 seconds before), never while a site has asked Newses to wait, and not private addresses unless the operator allows them. Redirects are returned, not followed; a refused request rejects with a `TypeError`.
+- `fetch` reaches only http(s) addresses on hosts an admin approved, at most 6 requests to a site at once (from plugin API 0.1.2; 2 before) and each until the hook runs out of time (60 seconds before), never while a site has asked Newses to wait, and not private addresses unless the operator allows them (`FETCH_ALLOW_PRIVATE_NETWORKS`, or the host in `PLUGIN_TRUSTED_HOSTS`). Redirects are returned, not followed; a refused request rejects with a `TypeError`.
 - Storage keeps JSON values under keys of 1 to 200 characters, each value at most 64 KiB, at most 10,000 keys and 16 MiB per store, optionally expiring after 1 second to 366 days (`ttlSeconds`). `list(prefix, { after, limit })` pages through keys in order. Past a limit, `set` rejects with a `RangeError`.
 
 ## Settings
 
 - Settings are zod object schemas. The server checks saved settings against them, and the hook gets what the schema gives, defaults applied.
 - `secret()` marks a setting stored encrypted and never shown again, such as an API key; `url()` an http(s) address on an approved host, and `url({ secret: true })` one holding a token; `multiline()` a larger text box; `feeds()` some of the user's feeds, as the subscription ids entries carry in `feed.id` (from plugin API 0.1.1, user settings only). Only top-level settings may be marked.
+- `shownWhen(condition, schema)` (from plugin API 0.1.3) shows a setting only while other settings of its scope have one of the values given, such as `shownWhen({ provider: ['ollama', 'openai'] }, url().optional())` for settings that only one choice uses. Each name is a top-level choice (`z.enum`) or boolean of the same scope, and each value one of its own; the server refuses the plugin otherwise. It keeps the setting's other marks. A hidden setting keeps its value and is still checked against the schema, so make settings only some choices need optional, and check what each choice needs with a refinement on the object (`superRefine`).
 - Settings > Plugins builds the form from the schema: text, multi-line text, addresses, secrets, booleans, choices (`z.enum`), numbers, a picker of the user's feeds, and lists of objects of those. A setting of another kind is kept as saved.
 - `messages` are plain text per language tag (`en`, `de`, `pt-BR`): `name`, `description` (say what the plugin sends, and to whom), `settings.<field>`, `settings.<field>.hint`, `settings.<field>.option.<value>`, and `settings.<field>.item.<property>`. A missing message falls back to the language without a region, then English, then the key.
 
