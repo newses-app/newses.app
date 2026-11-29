@@ -37,7 +37,7 @@ Newses is built against these apps. Other clients of either API may work, but ar
 ## What carries over
 
 Tiny Tiny RSS apps:
-- Categories, feeds, labels, notes, and the special feeds; the Archived feed is always empty.
+- Categories, feeds, labels, notes, and the special feeds; the Archived feed shows Kept.
 - Read, starred, and published states, and catching up.
 - Subscribing, unsubscribing, and sharing a page to your published feed.
 - A category also lists its subcategories' articles.

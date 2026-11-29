@@ -16,6 +16,7 @@ From the top:
   | "Fresh" | Unread articles newer than "Fresh articles are newer than" in Settings > Preferences (24 hours unless you change it) |
   | "Starred" | Articles you starred; the count is of unread ones |
   | "Published" | Articles in your [published feed](./sharing); the count is of unread ones |
+  | "Kept" | Articles you kept (starred, published, noted, labelled, or shared) that are in none of your feeds: from feeds you unsubscribed from, and pages you published; no count |
   | "Recently read" | Articles you read in the last 7 days |
 
 - Your [labels](./organising#labels), each a feed of its articles, once you have one.
