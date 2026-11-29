@@ -57,7 +57,7 @@ export default definePlugin({
 | `scopes` | `instance`: admins turn it on for everyone; `user`: each user also turns it on for themselves |
 | `hosts` | Lower-case host names it asks to reach; admins approve them, and may approve others |
 | `settings` | `instance` and `user` (scope `user` only) zod object schemas |
-| `messages` | Its text in Settings > Plugins, per language |
+| `messages` | Its text per language: in Settings > Plugins, and what its hooks say |
 | `hooks` | The hooks it implements, below |
 
 ## Hooks
@@ -90,8 +90,11 @@ export default definePlugin({
 | `userSettings` | The user's settings, for a plugin with user settings |
 | `storage` | Key-value storage for the instance |
 | `userStorage` | Key-value storage for the user the hook runs for |
+| `language` | The reader's language, such as `de` or `pt-BR` (from plugin API 0.1.4) |
+| `message(key, params)` | The plugin's message `key` in `language`, `{name}` placeholders filled from `params` (from plugin API 0.1.4) |
 
 - `fetch` reaches only http(s) addresses on hosts an admin approved, at most 6 requests to a site at once (from plugin API 0.1.2; 2 before) and each until the hook runs out of time (60 seconds before), never while a site has asked Newses to wait, and not private addresses unless the operator allows them (`FETCH_ALLOW_PRIVATE_NETWORKS`, or the host in `PLUGIN_TRUSTED_HOSTS`). Redirects are returned, not followed; a refused request rejects with a `TypeError`.
+- `language` is whoever pressed "Send test" or an action, the digest's for `digest.compose`, and the user's for an event hook. Write what people read in it, test results and errors included, with `context.message('text.<name>', params)`; a message missing in that language falls back to the language without a region, then English, then the key.
 - Storage keeps JSON values under keys of 1 to 200 characters, each value at most 64 KiB, at most 10,000 keys and 16 MiB per store, optionally expiring after 1 second to 366 days (`ttlSeconds`). `list(prefix, { after, limit })` pages through keys in order. Past a limit, `set` rejects with a `RangeError`.
 
 ## Settings
@@ -100,7 +103,8 @@ export default definePlugin({
 - `secret()` marks a setting stored encrypted and never shown again, such as an API key; `url()` an http(s) address on an approved host, and `url({ secret: true })` one holding a token; `multiline()` a larger text box; `feeds()` some of the user's feeds, as the subscription ids entries carry in `feed.id` (from plugin API 0.1.1, user settings only). Only top-level settings may be marked.
 - `shownWhen(condition, schema)` (from plugin API 0.1.3) shows a setting only while other settings of its scope have one of the values given, such as `shownWhen({ provider: ['ollama', 'openai'] }, url().optional())` for settings that only one choice uses. Each name is a top-level choice (`z.enum`) or boolean of the same scope, and each value one of its own; the server refuses the plugin otherwise. It keeps the setting's other marks. A hidden setting keeps its value and is still checked against the schema, so make settings only some choices need optional, and check what each choice needs with a refinement on the object (`superRefine`).
 - Settings > Plugins builds the form from the schema: text, multi-line text, addresses, secrets, booleans, choices (`z.enum`), numbers, a picker of the user's feeds, and lists of objects of those. A setting of another kind is kept as saved.
-- `messages` are plain text per language tag (`en`, `de`, `pt-BR`): `name`, `description` (say what the plugin sends, and to whom), `settings.<field>`, `settings.<field>.hint`, `settings.<field>.option.<value>`, and `settings.<field>.item.<property>`. A missing message falls back to the language without a region, then English, then the key.
+- `messages` are plain text per language tag (`en`, `de`, `pt-BR`): `name`, `description` (say what the plugin sends, and to whom), `settings.<field>`, `settings.<field>.hint`, `settings.<field>.option.<value>`, `settings.<field>.item.<property>`, `action.<name>`, and `action.<name>.hint`. A missing message falls back to the language without a region, then English, then the key.
+- Other keys are the plugin's own, read with `context.message`: name them `text.<name>`. A settings issue whose message is such a key, as in `ctx.addIssue({ code: 'custom', message: 'text.needsKey', params: { provider } })`, is shown in the language of whoever saves the settings, `{provider}` filled from `params` (from plugin API 0.1.4). Messages are plain text, without plural forms: give each count its own key.
 
 ## Failures
 
@@ -141,8 +145,8 @@ it('calls the build hook', async () => {
 |---|---|
 | `runTest(plugin, options)` | Runs the `test` hook as "Send test" does, checking what it reports |
 | `runAction(plugin, name, options)` | Runs an action as its button does, with `options.digest` for one that takes a digest, checking what it reports (plugin API 0.1.1) |
-| `runHook(plugin, hook, input, options)` | Checks the plugin accepts this plugin API, parses `settings` and `userSettings` with its schemas, runs the hook under its time limit (`timeoutMs` to shorten it), checks a digest hook's result, and returns it with the context; throws where the server would count a failure |
-| `createTestContext(options)` | A context: `fetch` reaches `hosts` only, through `options.fetch`, without following redirects; `logs` holds what was logged |
+| `runHook(plugin, hook, input, options)` | Checks the plugin accepts this plugin API, parses `settings` and `userSettings` with its schemas, runs the hook under its time limit (`timeoutMs` to shorten it) in `language` (the digest's, else `en`) with the plugin's messages, checks a digest hook's result, and returns it with the context; throws where the server would count a failure |
+| `createTestContext(options)` | A context: `fetch` reaches `hosts` only, through `options.fetch`, without following redirects; `message` reads `messages` in `language` (`en` by default); `logs` holds what was logged |
 | `MemoryStore` | Storage in memory with the server's limits and expiry (`now` sets its clock) |
 | `fixtureEntry`, `fixtureEntryWithText`, `fixtureDigestEntry` | Entries as the hooks get them, any field overridden |
 
