@@ -13,7 +13,7 @@ The plugin API is 0.x: a minor release may break plugins, and they say which min
 [newses-plugin-template](https://github.com/newses-app/newses-plugin-template) is a repository to start from: TypeScript, lint, Vitest with the test kit, the AGPL, and GitHub Actions that test it and publish it to npm with provenance. Without it:
 
 ```sh
-npm install --save-dev @newses/plugin-api zod @types/node
+pnpm add -D @newses/plugin-api zod @types/node
 ```
 
 The package's default export is the plugin:
@@ -146,7 +146,7 @@ it('calls the build hook', async () => {
 | `MemoryStore` | Storage in memory with the server's limits and expiry (`now` sets its clock) |
 | `fixtureEntry`, `fixtureEntryWithText`, `fixtureDigestEntry` | Entries as the hooks get them, any field overridden |
 
-To try a plugin in a running Newses before publishing it, pack it with `npm pack` and install the file in a Docker install ([Trying a plugin before it is published](./self-hosting#trying-a-plugin-before-it-is-published)).
+To try a plugin in a running Newses before publishing it, pack it with `pnpm pack` and install the file in a Docker install ([Trying a plugin before it is published](./self-hosting#trying-a-plugin-before-it-is-published)).
 
 ## Publishing
 
