@@ -32,7 +32,7 @@ The toolbar above the list:
 |---|---|
 | "Search" | Searches the open feed's titles, text, and your notes, best matches first; see [Search](#search) |
 | "Show" | "Unread, or all when none" (default), "All articles", or "Unread only" |
-| "Sort" | "Newest first" (default), "Oldest first", or "By title"; searches with words are by relevance |
+| "Sort" | "Newest first" (default), "Oldest first", "By title", or "By score" (highest first, then newest); searches with words are by relevance |
 | Layout | "Three panes" (list and article side by side) or "Combined (expanded articles)" |
 | "Mark as read" | Catches up on the open feed: "All articles", or those "Older than one day", "Older than 7 days", or "Older than 14 days" |
 | "Update now" | Asks the server to check the feed now |
