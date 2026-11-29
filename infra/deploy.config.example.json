@@ -7,26 +7,26 @@
   "appRepo": "owner/newses",
   "githubConnectionArn": "arn:aws:codeconnections:us-east-2:123456789012:connection/00000000-0000-0000-0000-000000000000",
   "certificateArn": "arn:aws:acm:us-east-1:123456789012:certificate/00000000-0000-0000-0000-000000000000",
-  "hostedZone": { "zoneName": "example.com", "hostedZoneId": "Z0000000000EXAMPLE" },
+  "hostedZone": { "zoneName": "<your-domain>", "hostedZoneId": "Z0000000000EXAMPLE" },
   "stages": [
     {
       "name": "dev",
       "branch": "dev",
       "appBranch": "dev",
-      "domainName": "dev.example.com",
+      "domainName": "dev.<your-domain>",
       "redirectFrom": [],
       "noindex": true,
-      "downloadsUrl": "https://reader-dev.example.com/downloads/"
+      "downloadsUrl": "https://reader-dev.<your-domain>/downloads/"
     },
     {
       "name": "prod",
       "branch": "main",
       "appBranch": "main",
-      "domainName": "example.com",
-      "redirectFrom": ["www.example.com"],
+      "domainName": "<your-domain>",
+      "redirectFrom": ["www.<your-domain>"],
       "noindex": false,
-      "downloadsUrl": "https://reader.example.com/downloads/",
-      "inboundEmail": { "addresses": ["conduct@example.com"] }
+      "downloadsUrl": "https://reader.<your-domain>/downloads/",
+      "inboundEmail": { "addresses": ["conduct@<your-domain>"] }
     }
   ]
 }

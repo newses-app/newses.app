@@ -14,13 +14,13 @@ describe('siteCsp', () => {
     );
     writeFileSync(join(dir, 'guide/x.html'), '<script id="a">one()</script>');
 
-    const csp = siteCsp(dir, ['https://reader.example.com']);
+    const csp = siteCsp(dir, ['https://reader.newses.invalid']);
 
     // printf 'one()' | openssl dgst -sha256 -binary | base64
     expect(csp).toContain(
       "script-src 'self' 'sha256-HR7iaask9daLMRRskMI++QeJtjWDOjyPA6lGzYGzKW4='; ",
     );
-    expect(csp).toContain("connect-src 'self' https://reader.example.com; ");
+    expect(csp).toContain("connect-src 'self' https://reader.newses.invalid; ");
     expect(csp).toContain("frame-ancestors 'none'");
   });
 

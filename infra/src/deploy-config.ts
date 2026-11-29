@@ -4,15 +4,20 @@ import { z } from 'zod';
 
 export const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 
+/** A domain name; the example's `<your-domain>` fails it until it is replaced. */
+const domainName = z
+  .string()
+  .regex(/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i, "a domain name; replace the example's <your-domain>");
+
 const stageSchema = z.object({
   name: z.enum(['dev', 'prod']),
   /** Branch of this repository whose pushes deploy the stage. */
   branch: z.string().min(1),
   /** Branch of the app repository whose docs the stage publishes under `/contributing/`. */
   appBranch: z.string().min(1),
-  domainName: z.string().min(1),
+  domainName,
   /** Domains that redirect to `domainName` (`www`). */
-  redirectFrom: z.array(z.string().min(1)),
+  redirectFrom: z.array(domainName),
   /** Asks search engines not to index the stage. */
   noindex: z.boolean(),
   /** The app stage's downloads folder, whose `latest.json` the download page reads. */
@@ -43,7 +48,7 @@ export const deployConfigSchema = z
     /** Covers every stage's domains; CloudFront requires certificates from us-east-1. */
     certificateArn: z.string().startsWith('arn:aws:acm:us-east-1:'),
     /** The Route 53 zone every domain is in. */
-    hostedZone: z.object({ zoneName: z.string().min(1), hostedZoneId: z.string().min(1) }),
+    hostedZone: z.object({ zoneName: domainName, hostedZoneId: z.string().min(1) }),
     stages: z.array(stageSchema).min(1),
   })
   .superRefine((config, ctx) => {

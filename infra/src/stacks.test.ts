@@ -47,11 +47,11 @@ describe('SiteStage', () => {
     devSite.resourceCountIs('AWS::CloudFront::OriginAccessControl', 1);
     devSite.hasResourceProperties('AWS::CloudFront::Function', {
       Name: 'newses-site-dev-routes',
-      FunctionCode: Match.stringLikeRegexp('"https://dev\\.example\\.com" \\+ request\\.uri'),
+      FunctionCode: Match.stringLikeRegexp('"https://dev\\.newses\\.invalid" \\+ request\\.uri'),
     });
     devSite.hasResourceProperties('AWS::CloudFront::Distribution', {
       DistributionConfig: Match.objectLike({
-        Aliases: ['dev.example.com'],
+        Aliases: ['dev.newses.invalid'],
         ViewerCertificate: Match.objectLike({ AcmCertificateArn: CERTIFICATE_ARN }),
         CustomErrorResponses: [403, 404].map((ErrorCode) => ({
           ErrorCode,
@@ -68,26 +68,29 @@ describe('SiteStage', () => {
     expect(csp).toContain(
       "script-src 'self' 'sha256-HR7iaask9daLMRRskMI++QeJtjWDOjyPA6lGzYGzKW4='",
     );
-    expect(csp).toContain("connect-src 'self' https://reader-dev.example.com;");
+    expect(csp).toContain("connect-src 'self' https://reader-dev.newses.invalid;");
     expect(devHeaders.CustomHeadersConfig).toEqual({
       Items: [{ Header: 'x-robots-tag', Value: 'noindex', Override: true }],
     });
     const prodHeaders = responseHeaders(prodSite).Properties.ResponseHeadersPolicyConfig;
     expect(prodHeaders.CustomHeadersConfig).toBeUndefined();
     expect(JSON.stringify(prodHeaders.SecurityHeadersConfig)).toContain(
-      "connect-src 'self' https://reader.example.com;",
+      "connect-src 'self' https://reader.newses.invalid;",
     );
   });
 
   it('puts the apex and www on the prod distribution, www redirecting', () => {
     prodSite.hasResourceProperties('AWS::CloudFront::Distribution', {
-      DistributionConfig: Match.objectLike({ Aliases: ['example.com', 'www.example.com'] }),
+      DistributionConfig: Match.objectLike({ Aliases: ['newses.invalid', 'www.newses.invalid'] }),
     });
     for (const Type of ['A', 'AAAA']) {
-      for (const Name of ['example.com.', 'www.example.com.']) {
+      for (const Name of ['newses.invalid.', 'www.newses.invalid.']) {
         prodSite.hasResourceProperties('AWS::Route53::RecordSet', { Name, Type });
       }
-      devSite.hasResourceProperties('AWS::Route53::RecordSet', { Name: 'dev.example.com.', Type });
+      devSite.hasResourceProperties('AWS::Route53::RecordSet', {
+        Name: 'dev.newses.invalid.',
+        Type,
+      });
     }
     prodSite.resourceCountIs('AWS::Route53::RecordSet', 4);
   });
@@ -125,10 +128,10 @@ describe('MailStack', () => {
   });
 
   it('verifies the domain and points its MX at SES in the region', () => {
-    mail.hasResourceProperties('AWS::SES::EmailIdentity', { EmailIdentity: 'example.com' });
+    mail.hasResourceProperties('AWS::SES::EmailIdentity', { EmailIdentity: 'newses.invalid' });
     mail.hasResourceProperties('AWS::Route53::RecordSet', {
       Type: 'MX',
-      Name: 'example.com.',
+      Name: 'newses.invalid.',
       ResourceRecords: [`10 inbound-smtp.${REGION}.amazonaws.com`],
     });
   });
@@ -139,7 +142,7 @@ describe('MailStack', () => {
       Rule: Match.objectLike({
         Name: 'newses-site-prod-mail-forward',
         Enabled: true,
-        Recipients: ['conduct@example.com'],
+        Recipients: ['conduct@newses.invalid'],
         ScanEnabled: true,
         TlsPolicy: 'Require',
         Actions: [{ SNSAction: { Encoding: 'UTF-8', TopicArn: Match.anyValue() } }],
@@ -231,8 +234,8 @@ describe('PipelineStack', () => {
     const synth = JSON.stringify(devPipeline.findResources('AWS::CodeBuild::Project'));
     expect(synth).toMatch(/ln -s -- [^,]*CODEBUILD_SRC_DIR_owner_newses_Source[^,]*\.\.\/newses/);
     expect(synth).toContain('"Name":"NEWSES_APP_DIR","Type":"PLAINTEXT","Value":"../newses"');
-    expect(synth).toContain('https://dev.example.com');
-    expect(synth).toContain('https://reader-dev.example.com/downloads/');
+    expect(synth).toContain('https://dev.newses.invalid');
+    expect(synth).toContain('https://reader-dev.newses.invalid/downloads/');
   });
 
   it('smoke-tests the headers, the 404 page, and on prod the www redirect', () => {
@@ -240,7 +243,7 @@ describe('PipelineStack', () => {
     const prod = JSON.stringify(prodPipeline.findResources('AWS::CodeBuild::Project'));
     expect(dev).toContain('x-robots-tag: noindex');
     expect(prod).not.toContain('x-robots-tag');
-    expect(prod).toContain('https://www.example.com/guide/self-hosting');
-    expect(dev).not.toContain('www.example.com');
+    expect(prod).toContain('https://www.newses.invalid/guide/self-hosting');
+    expect(dev).not.toContain('www.newses.invalid');
   });
 });

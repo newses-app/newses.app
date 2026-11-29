@@ -36,7 +36,7 @@ The image is signed. To check it with [cosign](https://docs.sigstore.dev/cosign/
 | `APP_SECRET` | — | At least 32 characters; keys for encrypting stored 2FA secrets and feed passwords and for signing tokens. Back it up with the database: changing or losing it disables 2FA for every user, feeds with a login stop updating until their readers enter the password again, and the unsubscribe links in digests already sent stop working |
 | `HTTP_PORT` | `8080` | Host port for the server |
 | `LOG_LEVEL` | `info` | `trace`, `debug`, `info`, `warn`, `error`, `fatal`; `debug` and `trace` log request, feed, page, and image URLs (secret keys stay redacted), which reach OTLP too when it is on |
-| `PUBLIC_URL` | unset | The address readers use, e.g. `https://reader.example.com`; makes published-feed links absolute, and email digests need it for their links. Unset uses each request's address, which needs a proxy that forwards `Host` |
+| `PUBLIC_URL` | unset | The address readers use, e.g. `https://reader.<your-domain>`; makes published-feed links absolute, and email digests need it for their links. Unset uses each request's address, which needs a proxy that forwards `Host` |
 | `INSTANCE_NAME` | unset | What the desktop and Android apps call this server, e.g. `Home` (up to 100 characters), naming its profiles `user @ Home`; unset uses the host |
 | `SOURCE_URL` | unset | Where Settings > "About" sends readers for this server's source code. Set it if you run changed code, as the AGPL requires; unset links the Newses repository at the image's version |
 | `COMPAT_TRACE` | `false` | `true` logs every TTRSS and Google Reader API call with its parameters (credentials redacted), to diagnose a client |
@@ -52,7 +52,7 @@ The image is signed. To check it with [cosign](https://docs.sigstore.dev/cosign/
 | `OPS_RETENTION_DAYS` | `90` | Days of activity, request, site, and job statistics, and resolved alerts, kept for the Operations page |
 | `AUDIT_RETENTION_DAYS` | `365` | Days of audit events kept |
 | `OPS_HOST_HOURLY_BUDGET` | `200` | Requests to one site in an hour above which an alert opens |
-| `SMTP_URL` | unset | Mail server the server emails users and alerts through, e.g. `smtps://user:password@mail.example.com:465`; unset sends no email |
+| `SMTP_URL` | unset | Mail server the server emails users and alerts through, e.g. `smtps://user:password@mail.<your-domain>:465`; unset sends no email |
 | `MAIL_FROM` | `Newses <newses@`*host*`>` | Sender of every email, on your `PUBLIC_URL` host (else `localhost`); use an address your mail server may send from. Users' own addresses only appear as reply-to |
 | `ALERT_EMAIL_TO` | unset | Address alerts are emailed to; needs `SMTP_URL`. Unset keeps alerts on the Operations page only |
 | `ALERT_EMAIL_FROM` | `MAIL_FROM` | Sender of alert emails |
@@ -68,7 +68,7 @@ The image is signed. To check it with [cosign](https://docs.sigstore.dev/cosign/
 | `PLUGINS` | unset | [Plugins](#plugins) to install with `compose.plugins.yaml`: npm packages at exact versions, separated by spaces, e.g. `@newses/plugin-webhook@1.0.0` |
 | `COMPOSE_PROFILES` | unset | Optional services every `C` command runs, comma-separated: `backup` ([Backups](#backups)), `observability` ([Monitoring](#monitoring)), `ntfy` ([Push to Android](#push-to-android)) |
 | `COMPOSE_FILE` | unset | The compose files `docker compose` uses when run in the folder with `.env` and given no `-f`, separated by colons, e.g. `compose.yaml:compose.plugins.yaml` |
-| `NTFY_HOST` | unset | Hostname of the bundled ntfy (`ntfy` profile), e.g. `ntfy.example.com`; the Android app suggests it, and the server reaches it even on a private address |
+| `NTFY_HOST` | unset | Hostname of the bundled ntfy (`ntfy` profile), e.g. `ntfy.<your-domain>`; the Android app suggests it, and the server reaches it even on a private address |
 | `NTFY_PORT` | `8081` | Host port the bundled ntfy is published on, for your proxy |
 | `NTFY_AUTH_ACCESS` | `*:up*:wo` | The bundled ntfy's access for everyone: `*:up*:deny` lets only users given access publish ([Push to Android](#push-to-android)) |
 | `PUSH_TOKENS` | unset | ntfy access tokens the server publishes with, comma-separated `host=token` pairs, for a ntfy that only lets users publish |
@@ -203,7 +203,7 @@ The server sends email through a mail server you give it in `SMTP_URL`; it does 
 | Gmail (an app password) | `smtps://you%40gmail.com:app-password@smtp.gmail.com:465` |
 | Fastmail (an app password) | `smtps://you%40fastmail.com:app-password@smtp.fastmail.com:465` |
 | Amazon SES (SMTP credentials) | `smtp://user:password@email-smtp.us-east-1.amazonaws.com:587` |
-| Mailgun | `smtp://postmaster%40mg.example.com:password@smtp.mailgun.org:587` |
+| Mailgun | `smtp://postmaster%40mg.<your-domain>:password@smtp.mailgun.org:587` |
 | Postfix relay on your network | `smtp://mail.lan:25` |
 
 Percent-encode `@` and other reserved characters in the user name and password. Set `MAIL_FROM` to an address the provider lets you send from; recipients' servers reject or file as spam mail from a domain whose SPF and DKIM records don't cover the sender.
@@ -212,7 +212,7 @@ Percent-encode `@` and other reserved characters in the user name and password. 
 
 The server pushes new entries to the Android app through the reader's [UnifiedPush](https://unifiedpush.org) distributor, so it syncs within minutes even while closed; without one it syncs every 30 minutes. Readers can use the public ntfy.sh, or a ntfy you run beside Newses:
 
-1. Give ntfy its own hostname, such as `ntfy.example.com` beside `reader.example.com`, with a DNS record pointing at the server (a wildcard record covers it). ntfy does not run under a path of the reader's address.
+1. Give ntfy its own hostname, such as `ntfy.<your-domain>` beside `reader.<your-domain>`, with a DNS record pointing at the server (a wildcard record covers it). ntfy does not run under a path of the reader's address.
 2. In `.env`, set `NTFY_HOST` and add `ntfy` to `COMPOSE_PROFILES`, then `C up -d`.
 3. Route `NTFY_HOST` to it over HTTPS: nginx-proxy does with the override ([nginx-proxy](#nginx-proxy)); other proxies forward it to `NTFY_PORT` ([Other proxies](#other-proxies)).
 4. Give each reader an ntfy user that can read UnifiedPush topics, and tell them its name and password:
@@ -234,7 +234,7 @@ To let only Newses publish there, give it a user of its own with a token:
    C exec ntfy ntfy token add newses
    ```
 
-2. In `.env`, set `PUSH_TOKENS=ntfy.example.com=tk_…` (your `NTFY_HOST` and the token) and `NTFY_AUTH_ACCESS=*:up*:deny`, then `C up -d`.
+2. In `.env`, set `PUSH_TOKENS=ntfy.<your-domain>=tk_…` (your `NTFY_HOST` and the token) and `NTFY_AUTH_ACCESS=*:up*:deny`, then `C up -d`.
 
 Other apps' servers can then no longer push to readers through it.
 

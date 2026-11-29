@@ -13,7 +13,7 @@ import {
 } from './release.ts';
 
 const file = (name: string): ReleaseFile => ({
-  url: `https://reader.example.com/downloads/1.2.3/${name}`,
+  url: `https://reader.newses.invalid/downloads/1.2.3/${name}`,
   size: 130_661_032,
   sha256: 'ab'.repeat(32),
 });
