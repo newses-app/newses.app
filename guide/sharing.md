@@ -1,5 +1,5 @@
 ---
-description: Share Newses articles through a public published feed, public links, and email, publish any web page, and use the bookmarklets.
+description: Share Newses articles through a public published feed, feeds of any feed, category, or label, public links, and email, publish any web page, and use the bookmarklets.
 ---
 
 # Sharing
@@ -19,6 +19,22 @@ Articles you publish ("Publish" on an article, or `S`) go into an RSS feed anyon
 Drag "Publish in Newses" or "Subscribe in Newses" to your browser's bookmarks bar. On any page, they open Newses ready to publish that page (with any text you selected) or subscribe to its feed; nothing happens until you confirm.
 
 [TTRSS apps](./clients) can share pages to your published feed too, and on Android, sharing a link to the Newses app offers to publish it.
+
+## Generated feeds
+
+"Show as feed" in the reader's toolbar (in "More actions" on a narrow screen) gives a feed, category, label, Uncategorised, All articles, Fresh, Starred, or Recently read its own RSS address, for following those articles in another feed reader without signing in. "Create address" makes it; "Change address" makes a new one, and the old one stops working; "Stop sharing" ends it. While a search is open, "Only articles this search finds" adds it to the address.
+
+A generated feed lists the newest 50 articles of what it follows, and reading it marks nothing read. Articles from feeds that need a login are always left out, and such a feed has no "Show as feed". Deleting a category or label, or unsubscribing from a feed, ends its generated feed.
+
+The address takes these settings, which you can add yourself:
+
+| Setting | Does |
+|---|---|
+| `q=` | Only the articles a [search](./reading#search) finds |
+| `view=unread` | Only unread articles |
+| `limit=` | How many articles, up to 200 |
+
+"Generated feeds" in Settings > Sharing lists them to copy, open, change, or stop; "Stop all" ends every one, and your published feed keeps its address.
 
 ## Share links
 

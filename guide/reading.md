@@ -38,6 +38,7 @@ The toolbar above the list:
 | "Mark as read" | Catches up on the open feed: "All articles", or those "Older than one day", "Older than 7 days", or "Older than 14 days" |
 | "Update now" | Asks the server to check the feed now |
 | "Browse archive" | Past articles of the feed or of All articles (below) |
+| "Show as feed" | An RSS address of the open feed, category, label, or special feed for other feed readers; see [Generated feeds](./sharing#generated-feeds) |
 | "Edit feed" | The open feed's [options](./feeds#feed-options) |
 
 On narrow screens, the less used ones move into "More actions", and the list and article show one at a time.
