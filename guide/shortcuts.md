@@ -43,6 +43,7 @@ Feeds:
 | `f r` | Update the feed |
 | `f a` | Show or hide feeds without unread articles |
 | `f s` | Subscribe to a feed |
+| `a s` | Save a page |
 | `f e` | Edit the feed |
 | `f q` | Mark the feed as read |
 | `f x` | Reverse the order |
@@ -56,6 +57,7 @@ Go to:
 | `g a` | All articles |
 | `g f` | Fresh |
 | `g s` | Starred |
+| `g v` | Saved |
 | `g p` | Published |
 | `g r` | Recently read |
 | `g t` | Tags |

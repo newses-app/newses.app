@@ -1,5 +1,5 @@
 ---
-description: Share Newses articles through a public published feed, feeds of any feed, category, or label, public links, and email, publish any web page, and use the bookmarklets.
+description: Share Newses articles through a public published feed, feeds of any feed, category, or label, public links, and email, publish any web page, and use the bookmarklets to save, publish, or subscribe.
 ---
 
 # Sharing
@@ -12,13 +12,13 @@ Articles you publish ("Publish" on an article, or `S`) go into an RSS feed anyon
 
 ### Publish a page
 
-"Publish a page" adds any web page to your published feed, whether or not you follow its site. Leave "Title" or "Text" empty to take them from the page. Publishing the same address again updates it.
+"Publish a page", here or in the sidebar's "Add" menu, adds any web page to your published feed, whether or not you follow its site. Leave "Title" or "Text" empty to take them from the page. Publishing the same address again updates it. To keep a page for yourself instead, [save it](./reading#saved-pages).
 
 ### Bookmarklets
 
-Drag "Publish in Newses" or "Subscribe in Newses" to your browser's bookmarks bar. On any page, they open Newses ready to publish that page (with any text you selected) or subscribe to its feed; nothing happens until you confirm.
+Drag "Save to Newses", "Publish in Newses", or "Subscribe in Newses" to your browser's bookmarks bar. On any page, they open Newses ready to save that page to read later, publish it (with any text you selected, as the note when saving), or subscribe to its feed; nothing happens until you confirm.
 
-[TTRSS apps](./clients) can share pages to your published feed too, and on Android, sharing a link to the Newses app offers to publish it.
+[TTRSS apps](./clients) can share pages to your published feed too, and on Android, sharing a link to the Newses app offers to save, publish, or subscribe to it.
 
 ## Generated feeds
 
