@@ -6,7 +6,7 @@ description: Subscribe to feeds in Newses, import and export OPML, organise feed
 
 ## Subscribe
 
-"Subscribe" at the top of the sidebar (or `f s`) asks for the "Feed or website address": a feed's URL, or a web page that links to its feed. If the page offers several, you choose one. Pick a "Category", or leave it "Uncategorised", and Newses opens the new feed.
+"Add" > "Subscribe to a feed" at the top of the sidebar (or `f s`) asks for the "Feed or website address": a feed's URL, or a web page that links to its feed. If the page offers several, you choose one. Pick a "Category", or leave it "Uncategorised", and Newses opens the new feed.
 
 Newses reads RSS, Atom, RDF, and JSON Feed.
 

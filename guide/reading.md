@@ -1,5 +1,5 @@
 ---
-description: The Newses sidebar and special feeds, the article list and its options, reading articles, search, full text, the archive, appearance, and offline reading in the browser.
+description: The Newses sidebar and special feeds, saving pages to read later, the article list and its options, reading articles, search, full text, the archive, appearance, and offline reading in the browser.
 ---
 
 # Reading
@@ -7,7 +7,7 @@ description: The Newses sidebar and special feeds, the article list and its opti
 ## The sidebar
 
 From the top:
-- "Subscribe", to add a feed ([Feeds](./feeds)).
+- "Add": "Subscribe to a feed" ([Feeds](./feeds)), "Save a page" ([Saved pages](#saved-pages)), or "Publish a page" ([Sharing](./sharing#publish-a-page)). Servers older than Newses' saved pages show "Subscribe" instead.
 - The special feeds, with their unread counts:
 
   | Feed | Shows |
@@ -15,8 +15,9 @@ From the top:
   | "All articles" | Every article, except from feeds set to "Hide from All articles" |
   | "Fresh" | Unread articles newer than "Fresh articles are newer than" in Settings > Preferences (24 hours unless you change it) |
   | "Starred" | Articles you starred; the count is of unread ones |
+  | "Saved" | Pages you [saved to read later](#saved-pages); the count is of unread ones |
   | "Published" | Articles in your [published feed](./sharing); the count is of unread ones |
-  | "Kept" | Articles you kept (starred, published, noted, labelled, or shared) that are in none of your feeds: from feeds you unsubscribed from, and pages you published; no count |
+  | "Kept" | Articles you kept (starred, published, saved, noted, labelled, or shared) that are in none of your feeds: from feeds you unsubscribed from, and pages you saved or published; no count |
   | "Recently read" | Articles you read in the last 7 days |
 
 - Your [labels](./organising#labels), each a feed of its articles, once you have one.
@@ -24,6 +25,18 @@ From the top:
 - "Feeds": your categories and feeds. A category shows the articles of its feeds and subcategories. Drag feeds and categories to move them.
 
 A feed's icons mark it "Paused", "Hidden from All articles", or "Stopped" after repeated errors. "Settings" and "Sign out" are at the bottom.
+
+## Saved pages
+
+"Save a page" keeps any web page, from a site you follow or not, to read later under "Saved". Only you see it, unless you tick "Also publish it" to add it to your [published feed](./sharing#published-feed) too. Newses reads the page's title and article for you; leave "Title" empty to use the page's own. A "Note" is kept on the page like any [note](./organising#notes). A page Newses cannot read is saved all the same, titled with its address.
+
+Other ways to save a page:
+- `a s` opens "Save a page".
+- Paste a web address anywhere in Newses outside a text box, or drag a link from another app or tab onto Newses, then choose "Save to read later".
+- The "Save to Newses" [bookmarklet](./sharing#bookmarklets) saves the page you are on, with the text you selected as its note.
+- On Android, and from an installed web app, share a link to Newses and choose "Save to read later".
+
+A saved page arrives unread and also shows in "All articles" and search (`saved:true`). Saving the same address again brings it back unread at the top. "Remove from Saved" on the page takes it out of "Saved" and marks it read; it is then cleaned up like other old articles. Saved pages are never deleted while saved, and the apps keep them for reading offline.
 
 ## The article list
 
@@ -63,7 +76,7 @@ Words find the articles with all of them in the title, the text, or your note, w
 | `title:text`, `author:text`, `note:text` | Articles whose title, author, or note contains the text |
 | `tag:name`, `label:name` | Articles with that tag or label; quote names with spaces: `label:"Read later"` |
 | `note:true`, `note:false` | Articles with a note, or without one |
-| `unread:true`, `star:true`, `pub:true` | Unread, starred, or published articles; `false` for the others |
+| `unread:true`, `star:true`, `pub:true`, `saved:true` | Unread, starred, published, or saved articles; `false` for the others |
 | `@2024-05-01`, `@today`, `@yesterday`, `@-3days`, `@-2weeks` | Articles of that day, in your time zone |
 
 A `-` before an operator turns it round: `-tag:recipes` finds the articles without that tag. Operators are in English in every language. A search of operators alone lists the newest first. They are Tiny Tiny RSS's operators, so its [apps](./clients) can use them too, with days in UTC.
@@ -78,13 +91,14 @@ Opening an article marks it read; marking it unread again keeps it unread. Its b
 |---|---|
 | "Star" | Keeps it in Starred |
 | "Publish" | Adds it to your [published feed](./sharing#published-feed) |
+| "Remove from Saved" | On a [saved page](#saved-pages): takes it out of Saved and marks it read |
 | "Mark read" / "Mark unread" | |
 | "Labels", "Tags", "Add note", "Set score" | See [Labels, tags, notes, and scores](./organising) |
 | "Share" | Makes a [public link](./sharing#share-links) to it |
 | "Full text" | Shows the article from its web page (below) |
 | "Open original" | Opens the article's web page |
 
-Starred, published, noted, labelled, and shared articles are never deleted when old articles are cleaned up.
+Starred, published, saved, noted, labelled, and shared articles are never deleted when old articles are cleaned up.
 
 ### Full text
 
@@ -100,7 +114,7 @@ Settings > Preferences > "Article text" sets the font, line width ("Narrow" to "
 
 ## The archive
 
-Old articles are deleted after a time the server sets, unless starred, published, noted, labelled, or shared. Servers that keep an archive move them there instead: "Browse archive" lists and searches them, and starring, publishing, labelling, or noting one brings it back to its feed. With a search open, "Search the archive" repeats it over the archive.
+Old articles are deleted after a time the server sets, unless starred, published, saved, noted, labelled, or shared. Servers that keep an archive move them there instead: "Browse archive" lists and searches them, and starring, publishing, labelling, or noting one brings it back to its feed. With a search open, "Search the archive" repeats it over the archive.
 
 ## Appearance
 
@@ -119,7 +133,7 @@ Articles stay in the language they were written in, and read right to left when 
 
 ## Offline in the browser
 
-Settings > Offline > "Keep articles on this device to read without a connection" keeps unread and starred articles, and those read in the last 7 days, in the browser for reading without a connection. What you read, star, label, or note offline is sent when the connection is back. The [desktop and Android apps](./apps#offline-reading) always do this.
+Settings > Offline > "Keep articles on this device to read without a connection" keeps unread, starred, and saved articles, and those read in the last 7 days, in the browser for reading without a connection. What you read, star, label, or note offline is sent when the connection is back. The [desktop and Android apps](./apps#offline-reading) always do this.
 
 Safari deletes kept articles after 7 days without a visit; adding Newses to the Home Screen keeps them.
 

@@ -44,7 +44,7 @@ Desktop apps check at launch and every 6 hours. Settings > "About" shows the ver
 
 ## Offline reading
 
-The apps always keep articles for reading offline: unread and starred articles with their text and images, and those read in the last 7 days, within a storage limit. Offline, everything you read, star, label, or note is sent when the server is back; filters, sharing, full text, and account settings need the server.
+The apps always keep articles for reading offline: unread, starred, and saved articles with their text and images, and those read in the last 7 days, within a storage limit. Offline, everything you read, star, label, or note is sent when the server is back; filters, sharing, full text, and account settings need the server.
 
 Settings > "Offline" sets how many unread articles to keep, the storage limit, and whether to download images. On Android, it can also keep images to Wi-Fi and sync while the app is closed: about every 30 minutes, or as the server finds new articles with push.
 
