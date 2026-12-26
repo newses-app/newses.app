@@ -97,6 +97,7 @@ Opening an article marks it read; marking it unread again keeps it unread. Its b
 | "Share" | Makes a [public link](./sharing#share-links) to it |
 | "Full text" | Shows the article from its web page (below) |
 | "Open original" | Opens the article's web page |
+| "Comments" | Opens the article's comments, when its feed links to them, as Hacker News does; left out when the article is itself the discussion |
 
 Starred, published, saved, noted, labelled, and shared articles are never deleted when old articles are cleaned up.
 

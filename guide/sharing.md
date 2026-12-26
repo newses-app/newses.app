@@ -10,6 +10,13 @@ Everything here but email is in Settings > Sharing.
 
 Articles you publish ("Publish" on an article, or `S`) go into an RSS feed anyone with its address can subscribe to: your 50 newest published articles. "Feed address" shows it to copy; "Change address" makes a new one, and the old one stops working.
 
+For websites and apps that show the feed, each article also has these, in generated feeds too:
+
+| Element | Holds |
+|---|---|
+| `<source url="…">` | The name of the article's feed, as you named it, and the address of the feed's site; never the feed's own address, which can be private. Left out when the feed has no name or site |
+| `<comments>` | The address of the article's comments, when its feed gives one |
+
 ### Publish a page
 
 "Publish a page", here or in the sidebar's "Add" menu, adds any web page to your published feed, whether or not you follow its site. Leave "Title" or "Text" empty to take them from the page. Publishing the same address again updates it. To keep a page for yourself instead, [save it](./reading#saved-pages).
@@ -38,7 +45,7 @@ The address takes these settings, which you can add yourself:
 
 ## Share links
 
-"Share" on an article creates a public link to it that anyone can open without signing in. It shows the article's title, feed, author, date, and content, with a link to the original; never your notes, labels, tags, or score. The link keeps working after the feed drops the article, until you choose "Stop sharing".
+"Share" on an article creates a public link to it that anyone can open without signing in. It shows the article's title, feed, author, date, and content, with links to the original and, when its feed gives them, the comments; never your notes, labels, tags, or score. The link keeps working after the feed drops the article, until you choose "Stop sharing".
 
 "Shared articles" lists every article you share, to open or stop sharing.
 

@@ -10,6 +10,7 @@ The importer reads a TTRSS PostgreSQL database directly and writes into this ins
 
 ```
 cli import-ttrss --source <postgres-url> [--users alice,bob] [--since YYYY-MM-DD] [--dry-run] [--force]
+cli import-ttrss --source <postgres-url> --comments-only [--users alice,bob] [--dry-run]
 ```
 
 | Option | Effect |
@@ -19,6 +20,7 @@ cli import-ttrss --source <postgres-url> [--users alice,bob] [--since YYYY-MM-DD
 | `--since` | Skip entries older than this date, except starred, published, labelled, noted, or shared ones |
 | `--dry-run` | Read and map everything, write nothing, print the report |
 | `--force` | Re-import into users who have used this instance since their last import |
+| `--comments-only` | Only [add comments links](#adding-comments-links) to articles imported before; not with `--since` or `--force` |
 
 Behaviour:
 - Refuses a target whose applied migrations differ from the importer's build, and a source whose `ttrss_version.schema_version` the importer has not been verified against.
@@ -45,7 +47,7 @@ Behaviour:
 |---|---|
 | `--compose FILE` | The Docker install's compose file, once for each; a checkout's own stack needs none |
 | `--aws dev\|prod` | Import into that stage's database, with the caller's AWS credentials (`AWS_PROFILE`), in the region of `infra/deploy.config.json` |
-| `--users`, `--since`, `--force` | Passed to the CLI |
+| `--users`, `--since`, `--force`, `--comments-only` | Passed to the CLI |
 | `--dry-run` | Stop after the dry run |
 | `--yes` | Import without asking |
 
@@ -54,6 +56,16 @@ The script:
 - Runs a dry run and prints its report, then asks before importing.
 - Saves the import's report to `ttrss-import-<target>-<time>.txt` (mode 600) in the current directory and prints it with temporary passwords hidden. Hand the passwords out from the file before they expire, then delete it.
 - On AWS, builds the image from the checkout and runs it locally against the database instance's public TLS endpoint, as the stage's role with its password and `APP_SECRET` from SSM; nothing runs in AWS. When the stage has the archive on (its `tick` function's `ARCHIVE_ENABLED`), the import writes it to the stage's blob bucket (the data stack's `BlobBucket` output) with the caller's credentials, which must last the whole import. The checkout must match the deployed version.
+
+### Adding comments links
+
+Imports made before Newses kept [comments links](./reading#articles) left TTRSS's out. To add them, run the import again with `--comments-only`, from a dump of the same TTRSS database:
+
+```
+newses-scripts/scripts/import-ttrss.sh ttrss.dump --compose ~/newses/compose.yaml --comments-only
+```
+
+It fills in the link of each imported article that has none, and changes nothing else, so it needs no `--force`, whatever users have changed since. Articles in the archive are not filled in. The added links count as changes here, so a full import after it needs `--force`, which overwrites users' own changes too: during a [cut-over](#cut-over), run it after the last full import.
 
 ### Without a dump
 
@@ -75,7 +87,7 @@ Use the values from the TTRSS `.env`. The import only reads, in one read-only tr
 | `ttrss_users` | `users` | `access_level` ≥ 10 → `admin`. A new user gets a temporary password, printed once in the report with its expiry, which must be changed at first sign-in and expires after 7 days; an admin resets an expired one in Settings → Users. A user here with the same login (any case) is adopted, keeping its password and role. Logins not allowed here are skipped. Users already imported are left unchanged on re-runs. `email` waits unconfirmed until its owner sends themselves a confirmation link from Settings → Account, which Newses needs before it emails them; nothing is mailed on import. An adopted user with an address of their own keeps it; one that is not an email address is noted. TOTP and password hashes are not carried over |
 | `ttrss_feed_categories` | `categories` | `parent_cat` → `parent_id`; `order_id` and `collapsed` kept. A title already used under the same parent merges into that category |
 | `ttrss_feeds` | `feed_sources` + `subscriptions` | One feed source per normalised `feed_url` across all users, first fetched within 30 minutes of the import. Per user: title, category, `order_id`, `update_interval` (minutes, held to 15 min–7 days; `-1`, updates off, → paused), `purge_interval` (`-1` → never). A feed with `auth_login` gets a feed source of its subscription's own, its password sealed with `APP_SECRET`, unless the password is encrypted with TTRSS's `FEED_CRYPT_KEY` (`auth_pass_encrypted`) or the login has a colon: those are skipped. Its entries older than the purge age are skipped, never archived. Invalid URLs are skipped; a user's second feed with the same normalised URL is skipped as a duplicate. Re-runs keep an imported subscription on its feed source, whose URL may have moved here since (permanent redirect), so a `feed_url` changed in TTRSS is not applied. Options with no equivalent (`hidden`, `cache_images`, `hide_images`, `always_display_enclosures`, `mark_unread_on_update`, `update_on_checksum_change`, `strip_images`, `rtl_content`, `cache_content`, `private`, `include_in_digest` off) are noted |
-| `ttrss_entries` | `entries` | Title, link, author, content (sanitised as fetched items are), `updated` → published time, `date_entered` → fetch time, `lang`. TTRSS keeps a copy per user; copies with the same feed source, title, link, and content become one entry, whose GUID is `ttrss:` and that content hash. Times are read as UTC |
+| `ttrss_entries` | `entries` | Title, link, `comments` → comments link (http(s) only; not one of 245 characters, where TTRSS cuts them short), author, content (sanitised as fetched items are), `updated` → published time, `date_entered` → fetch time, `lang`. TTRSS keeps a copy per user; copies with the same feed source, title, link, and content become one entry, whose GUID is `ttrss:` and that content hash. Times are read as UTC |
 | `ttrss_user_entries` | `user_entries` | `unread`, `marked` → starred, `published`, `score` (held to ±1,000,000), `last_read` → read time; sort time is `updated`, at most now. Entries older than their subscription's purge age, unless kept (starred, published, noted, labelled, or shared), go to the cold-storage archive (`ARCHIVE_ENABLED`) instead of the database, with a `ttrss:` GUID like imported entries; each article once, however many users had a copy, recorded in `import_map` (`ttrss_entries:archived`) so re-runs skip it, and counted as `archived` in the report. A dry run counts them without writing. With the archive off they are skipped, with a note. Entries of skipped feeds are skipped; those of archived feeds (`orig_feed_id`) are kept without a subscription, under a feed source for the archived feed's URL, and show under Kept; kept entries with no feed at all (URLs shared to the published feed, starred entries of removed feeds) with an http(s) link, as that user's own page in the pages source, copies of one link merging; other entries with no feed are skipped. An entry a fetch here already brought in (same feed source and link) is joined rather than duplicated; re-runs update the entry imported before, even after a fetch has taken it over. Copies of one article for one user merge: read if either was, starred or published if either was, the score furthest from zero. `note` → note (at most 10,000 characters; merged copies' notes joined). `uuid` → share link: kept when it is a UUID, so legacy `public.php?op=share&key=…` links keep working; otherwise replaced by a stable new UUID and noted |
 | `ttrss_archived_feeds` | — | Skipped and reported; their entries are imported as above |
 | `ttrss_enclosures` | `enclosures` | URL, type, duration (seconds or `h:m:s`), dimensions |
