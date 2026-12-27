@@ -1,0 +1,17 @@
+/* Brand colours from the web app's Original theme (shared/src/themes-builtin.ts in newses-app/newses). */
+:root {
+  /* Text and links: darker than the app's primary, for 4.5:1 on the grey of cards and code. */
+  --pr-link: #a35100;
+  --pr-link-hover: #8f4700;
+  /* Solid buttons, whose white text needs the darker orange in the dark too. */
+  --pr-brand: #b35900;
+  --pr-brand-hover: #8f4700;
+  /* Behind what the page recommends. */
+  --brand-soft: rgb(232 113 10 / 0.14);
+}
+
+.dark {
+  --pr-link: #ff9a3c;
+  --pr-link-hover: #ffb066;
+  --brand-soft: rgb(255 154 60 / 0.16);
+}

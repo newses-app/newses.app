@@ -1,5 +1,5 @@
 import { basename } from 'node:path';
-import { defineLoader } from 'vitepress';
+import { defineLoader } from '@newses/pressroom';
 
 declare const data: string[];
 export { data };

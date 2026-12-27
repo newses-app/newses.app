@@ -31,8 +31,6 @@ async function check(
     await page.waitForLoadState('networkidle');
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-      // Experimental; flags only the search button, whose shortcut hint isn't part of its name.
-      .disableRules(['label-content-name-mismatch'])
       .analyze();
     for (const violation of violations) {
       failures += 1;

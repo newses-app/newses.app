@@ -51,7 +51,7 @@ export class PipelineStack extends Stack {
     const site = pipelines.CodePipelineSource.connection(GITHUB_REPO, stage.branch, {
       connectionArn: GITHUB_CONNECTION_ARN,
       actionName: 'Site',
-      // A full clone, so VitePress dates pages from their last commit.
+      // A full clone, so the build dates pages from their last commit.
       codeBuildCloneOutput: true,
     });
     const app = pipelines.CodePipelineSource.connection(APP_REPO, stage.appBranch, {

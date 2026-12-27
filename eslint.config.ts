@@ -6,7 +6,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  globalIgnores(['app-docs/', '.vitepress/cache/', '.vitepress/dist/', 'infra/cdk.out/']),
+  globalIgnores(['app-docs/', 'dist/', 'infra/cdk.out/']),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   {
@@ -36,7 +36,7 @@ export default defineConfig(
     rules: { 'no-undef': 'off' },
   },
   {
-    files: ['.vitepress/theme/**/*.{ts,vue}'],
+    files: ['src/**/*.{ts,vue}'],
     languageOptions: { globals: globals.browser },
   },
   prettier,

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-The Newses project site at `newses.app`: landing page, user guides, contributor pages, and download page, built with VitePress. The app lives in `newses-app/newses`; this repository never changes it, and it never builds this one.
+The Newses project site at `newses.app`: landing page, user guides, contributor pages, and download page, built with [Pressroom](https://github.com/newses-app/pressroom), the project's own site builder. The app lives in `newses-app/newses`; this repository never changes it, and it never builds this one.
 
 ## Commands
 
@@ -12,7 +12,7 @@ The Newses project site at `newses.app`: landing page, user guides, contributor 
 | `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm format` | Individual steps |
 | `pnpm docs:pull` | Copies `docs/architecture.md`, `docs/adr/`, and `AGENTS.md` from the app repository into `app-docs/`: from the checkout at `NEWSES_APP_DIR` when set, otherwise a sparse clone of `NEWSES_APP_BRANCH` (default `dev`) with your git credentials |
 | `NEWSES_APP_DIR=../newses pnpm dev` | Site with hot reload on `localhost:5173`, after `docs:pull`; the download page and the self-hosting guides read the dev stage's downloads (or `DOWNLOADS_URL`'s) through the dev server's proxy |
-| `NEWSES_APP_DIR=../newses pnpm build` | Static site in `.vitepress/dist`, after `docs:pull`; fails on dead internal links. `SITE_URL` (default `https://newses.app`) sets the sitemap's origin, `DOWNLOADS_URL` (default `https://reader.newses.app/downloads/`) the app stage the download page and the self-hosting guides read |
+| `NEWSES_APP_DIR=../newses pnpm build` | Static site in `dist`, after `docs:pull`; fails on dead internal links. `SITE_URL` (default `https://newses.app`) sets the origin in the sitemap and link previews, `DOWNLOADS_URL` (default `https://reader.newses.app/downloads/`) the app stage the download page and the self-hosting guides read |
 | `pnpm preview` | Serves the last build |
 | `pnpm screenshots` | Captures the app's reader, an article, filters, and settings in light and dark, on desktop and phone, as WebP in `public/screenshots/` for the home page; signs in to `E2E_BASE_URL` as `E2E_LOGIN` with `E2E_PASSWORD` (from the environment or the gitignored `screenshots.env`) with an account subscribed only to public feeds. Needs `pnpm exec playwright install chromium` once; not part of `pnpm check` |
 | `pnpm social-card` | Draws `public/social-card.png`, the link preview image every page names in its Open Graph tags, beside the light reader screenshot; rerun after `pnpm screenshots` |
@@ -26,10 +26,10 @@ The Newses project site at `newses.app`: landing page, user guides, contributor 
 
 - Node runs `.ts` directly: erasable syntax only (no enums, namespaces, parameter properties); relative imports use the `.ts` extension.
 - Tests live next to code as `*.test.ts` (Vitest).
-- `app-docs/` is generated; never edit it. Pulled pages are served under `/contributing/` by `rewrites` in `.vitepress/config.ts`, and the ADR sidebar is generated from their titles (`.vitepress/adr.ts`).
+- `app-docs/` is generated; never edit it. Pulled pages are served under `/contributing/` by `rewrite` in `vite.config.ts`, and the ADR sidebar is generated from their titles (`src/adr.ts`).
 - `ServerInstall.vue` shows a step of installing the server with the latest release's commands and files, read in the browser like the download page's; without scripts it links the downloads page. It is registered globally, as the self-hosting guide's regions are included in other pages.
 - Mermaid fences render as diagrams in the browser (`MermaidDiagram.vue`, mermaid loaded only on pages that have one); without scripts, their source shows.
-- `HomeMain.vue` and `SiteNotFound.vue` replace the default theme's home and 404 components (aliases in `.vitepress/config.ts`), so those pages have a main landmark.
+- `vite.config.ts` has how the site is built; `src/index.ts` has its theme: Pressroom's docs theme, with the menus, the edit links, the 404 page's links, and the components pages use. `src/head.ts` has each page's title, description, and link preview. Pressroom's guides are in its repository's `docs/guide/`.
 - The site publishes only the project, and self-hosters never reuse it, so it may hardcode the project's URLs (`newses.app`, the app stages, the GitHub repositories). The app repository's rule against hardcoded URLs doesn't apply here; account-specific values for the CDK app still come from `infra/deploy.config.json`.
 
 ## Hosting
@@ -39,7 +39,7 @@ The Newses project site at `newses.app`: landing page, user guides, contributor 
 - GitHub Actions (`.github/workflows/ci.yml`) only checks: `pnpm check`, the production audit, and `pnpm build` (with a clone of the app repository's `dev`) on every pull request and push to `dev`, as the `check` the `dev` and `main` rulesets require. Dependabot (`.github/dependabot.yml`) opens weekly updates against `dev`.
 - CloudFront redirects other hosts (`www`) to the stage's domain, serves clean URLs from their `.html` files and folders from `index.html`, and answers unknown paths with `404.html`. `assets/` is cached for a year and kept across deployments; everything else is revalidated, pruned, and invalidated on each deployment.
 - Mail: the stage with `inboundEmail` (prod) gets the mail stack (`<prefix>-<stage>-mail`): the domain verified in SES by Easy DKIM, an MX record to SES's inbound endpoint in the region, and a receipt rule that publishes the listed addresses' mail (scanned, TLS only, raw MIME up to 150 KB; larger mail bounces) to the `<prefix>-<stage>-mail` topic. It owns the account's one active receipt rule set in the region. Mail can't be sent from these addresses; replies come from your own.
-- Headers: HSTS, a CSP allowing VitePress's inline scripts by hash and fetches to the downloads origin, `DENY` framing, and `x-robots-tag: noindex` on stages with `noindex`.
+- Headers: HSTS, a CSP allowing the theme's one inline script by hash and fetches to the downloads origin, `DENY` framing, and `x-robots-tag: noindex` on stages with `noindex`.
 
 ## Commits
 
@@ -66,7 +66,7 @@ The Newses project site at `newses.app`: landing page, user guides, contributor 
 | `guide/faq.md` | Short answers that link to the page owning each fact |
 | `download.md` | The latest release's installers and server files, read from the app stage's `latest.json` in the browser |
 | `contributing/index.md` | Development setup; the commands and code conventions are included from the app's `AGENTS.md` regions (`#commands`, `#conventions`) |
-| `contributing/adr/index.md` | The ADR index, generated from the pulled ADRs (`.vitepress/adr.data.ts`) |
+| `contributing/adr/index.md` | The ADR index, generated from the pulled ADRs (`src/adr.data.ts`) |
 | `/contributing/` (pulled) | Architecture and ADRs, owned by the app repository; change them there |
 | `CONTRIBUTING.md`, `README.md`, `.github/` | Issues and pull requests for this repository, and its issue forms; the code of conduct, security policy, and everything else about contributing point to the app repository's community files |
 

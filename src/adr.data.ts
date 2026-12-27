@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import { defineLoader } from 'vitepress';
+import { defineLoader } from '@newses/pressroom';
 import { type Adr, readAdrs } from './adr.ts';
 
 declare const data: Adr[];

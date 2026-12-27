@@ -5,13 +5,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Browser, type BrowserContextOptions, chromium, devices, type Page } from 'playwright';
-import {
-  fileName,
-  type Screen,
-  SCHEMES,
-  type Viewport,
-  VIEWPORTS,
-} from '../.vitepress/screenshots.ts';
+import { fileName, type Screen, SCHEMES, type Viewport, VIEWPORTS } from '../src/screenshots.ts';
 
 const OUT = join(import.meta.dirname, '..', 'public', 'screenshots');
 

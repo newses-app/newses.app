@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
-import { useData } from 'vitepress';
+import { useAppearance } from '@newses/pressroom/theme-docs';
 
 // Rendered in the browser, so the page carries the diagram's source and mermaid loads only on
 // pages with a diagram; without scripts, the source shows.
 const props = defineProps<{ code: string }>();
 const source = decodeURIComponent(props.code);
 const svg = ref('');
-const { isDark } = useData();
+const { isDark } = useAppearance();
 let count = 0;
 
 const MIN_SCALE = 0.1;
@@ -133,15 +133,14 @@ onMounted(() => {
     if (fitted.value) fit();
   });
   if (figure.value) resized.observe(figure.value);
-  void render();
+  // Drawn once mounted, as only then is it known whether the page is dark.
+  watch(isDark, render, { immediate: true });
 });
 
 onBeforeUnmount(() => {
   document.removeEventListener('fullscreenchange', onFullscreenChange);
   resized?.disconnect();
 });
-
-watch(isDark, render);
 </script>
 
 <template>
@@ -218,7 +217,7 @@ watch(isDark, render);
   /* Mermaid measures labels in a temporary element under <body>, so match its line height. */
   line-height: 24px;
   margin: 16px 0;
-  border: 1px solid var(--vp-c-divider);
+  border: 1px solid var(--pr-divider);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -229,7 +228,7 @@ watch(isDark, render);
   margin: 0;
   border: none;
   border-radius: 0;
-  background: var(--vp-c-bg);
+  background: var(--pr-bg);
 }
 
 .toolbar {
@@ -237,8 +236,8 @@ watch(isDark, render);
   justify-content: flex-end;
   gap: 4px;
   padding: 4px;
-  border-bottom: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
+  border-bottom: 1px solid var(--pr-divider);
+  background: var(--pr-bg-soft);
 }
 
 .toolbar button {
@@ -249,15 +248,15 @@ watch(isDark, render);
   height: 32px;
   padding: 0 8px;
   border-radius: 6px;
-  color: var(--vp-c-text-2);
+  color: var(--pr-text-muted);
   font-size: 13px;
   font-weight: 500;
 }
 
 .toolbar button:hover:not(:disabled),
 .toolbar button[aria-pressed='true'] {
-  background: var(--vp-c-default-soft);
-  color: var(--vp-c-text-1);
+  background: var(--pr-soft);
+  color: var(--pr-text);
 }
 
 .toolbar button:disabled {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { data as files } from '../../screenshots.data.ts';
-import { fileName, SCHEMES, type Screen, type Viewport, VIEWPORTS } from '../../screenshots.ts';
+import { data as files } from '../screenshots.data.ts';
+import { fileName, SCHEMES, type Screen, type Viewport, VIEWPORTS } from '../screenshots.ts';
 
 interface Shot {
   screen: Screen;
@@ -80,7 +80,7 @@ img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--vp-c-divider);
+  border: 1px solid var(--pr-divider);
   border-radius: 8px;
 }
 </style>

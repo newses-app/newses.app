@@ -1,16 +1,16 @@
 // Draws the site's social card, the image link previews show, into public/social-card.png: the
-// icon, name, and tagline in the site's font and brand colour, beside the light reader screenshot
+// icon, name, and tagline in the brand colour, beside the light reader screenshot
 // when `pnpm screenshots` has written it.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { fileName } from '../.vitepress/screenshots.ts';
+import { fileName } from '../src/screenshots.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const OUT = join(ROOT, 'public', 'social-card.png');
 const FONT = join(
   ROOT,
-  'node_modules/vitepress/dist/client/theme-default/fonts/inter-roman-latin.woff2',
+  'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
 );
 const ICON = join(ROOT, 'public', 'favicon.svg');
 const SCREENSHOT = join(ROOT, 'public', 'screenshots', fileName('reader', 'desktop', 'light'));

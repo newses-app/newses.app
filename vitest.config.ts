@@ -10,7 +10,7 @@ writeFileSync(deployConfig, filledExampleDeployConfig());
 
 export default defineConfig({
   test: {
-    include: ['.vitepress/**/*.test.ts', 'scripts/**/*.test.ts', 'infra/src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts', 'infra/src/**/*.test.ts'],
     // Synthesising the stacks takes a few seconds.
     testTimeout: 60_000,
     env: { NEWSES_SITE_DEPLOY_CONFIG: deployConfig },
