@@ -13,7 +13,7 @@ import { SiteStack } from './site-stack.ts';
 
 export interface SiteStageProps extends StageProps {
   stage: SiteStageConfig;
-  /** Built site; defaults to `.vitepress/dist`. */
+  /** Built site; defaults to `dist`. */
   siteDir?: string;
 }
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import { VPBadge, VPButton } from 'vitepress/theme';
+import { Badge, Button } from '@newses/pressroom/theme-docs';
 import { latestRelease } from '../latest.ts';
 import {
   fileName,
@@ -46,15 +46,13 @@ onMounted(async () => {
     <template v-if="manifest">
       <p>
         Newses {{ manifest.version }}
-        <VPBadge v-if="manifest.prerelease" type="warning" text="Prerelease" />, published
+        <Badge v-if="manifest.prerelease" type="warning">Prerelease</Badge>, published
         {{ published }}.
       </p>
       <p v-if="recommended">
-        <VPButton
-          :href="recommended.file.url"
-          :text="`Download the ${recommended.label}`"
-          target="_self"
-        />
+        <Button :href="recommended.file.url" target="_self"
+          >Download the {{ recommended.label }}</Button
+        >
         {{ formatSize(recommended.file.size) }}
       </p>
       <table>
@@ -117,20 +115,14 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-/* The page's link styles would otherwise apply to the button. */
-.download-list :deep(.VPButton) {
-  text-decoration: none;
-  color: var(--vp-button-brand-text);
-}
-
 .recommended td {
-  background-color: var(--vp-c-brand-soft);
+  background-color: var(--brand-soft);
 }
 
 .size {
   margin-left: 0.5em;
   white-space: nowrap;
-  color: var(--vp-c-text-2);
+  color: var(--pr-text-muted);
 }
 
 .sha256 {
@@ -141,6 +133,6 @@ onMounted(async () => {
 }
 
 .warning {
-  color: var(--vp-c-warning-1);
+  color: var(--pr-warning);
 }
 </style>

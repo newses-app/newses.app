@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import { VPBadge } from 'vitepress/theme';
+import { Badge } from '@newses/pressroom/theme-docs';
 import { latestRelease, releasedText } from '../latest.ts';
 import {
   type ReleaseFile,
@@ -83,14 +83,14 @@ onMounted(async () => {
     <template v-else-if="manifest && server">
       <p v-if="part === 'install'" class="release">
         Newses {{ manifest.version }}
-        <VPBadge v-if="manifest.prerelease" type="warning" text="Prerelease" />
+        <Badge v-if="manifest.prerelease" type="warning">Prerelease</Badge>
       </p>
       <div class="language-sh">
         <button title="Copy Code" class="copy"></button>
         <span class="lang">sh</span>
         <pre tabindex="0"><code>{{ commands.join('\n') }}</code></pre>
       </div>
-      <details v-for="file in contents" :key="file.name" class="details custom-block">
+      <details v-for="file in contents" :key="file.name">
         <summary>{{ file.name }}</summary>
         <div :class="`language-${file.lang}`">
           <button title="Copy Code" class="copy"></button>
@@ -119,6 +119,6 @@ onMounted(async () => {
 }
 
 .warning {
-  color: var(--vp-c-warning-1);
+  color: var(--pr-warning);
 }
 </style>

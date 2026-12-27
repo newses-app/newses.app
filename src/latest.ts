@@ -20,7 +20,7 @@ export function latestRelease() {
 
 /** A released file's text, only if it is the file the manifest describes. */
 export async function releasedText(file: ReleaseFile) {
-  // `vitepress dev` proxies the downloads folder, which allows only the site's origins.
+  // The dev server proxies the downloads folder, which allows only the site's origins.
   const url = import.meta.env.DEV ? new URL(file.url).pathname : file.url;
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${file.url}: ${String(response.status)}`);

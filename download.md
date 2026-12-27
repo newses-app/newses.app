@@ -10,7 +10,7 @@ next: false
 ---
 
 <script setup>
-import DownloadList from './.vitepress/theme/components/DownloadList.vue';
+import DownloadList from './src/components/DownloadList.vue';
 </script>
 
 # Download

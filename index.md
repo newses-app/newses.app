@@ -57,7 +57,7 @@ features:
 ---
 
 <script setup>
-import HomeScreenshots from './.vitepress/theme/components/HomeScreenshots.vue';
+import HomeScreenshots from './src/components/HomeScreenshots.vue';
 </script>
 
 <HomeScreenshots />

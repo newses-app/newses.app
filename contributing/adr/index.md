@@ -4,7 +4,7 @@ description: The architecture decision records of Newses, with their status.
 ---
 
 <script setup>
-import { data as adrs } from '../../.vitepress/adr.data.ts';
+import { data as adrs } from '../../src/adr.data.ts';
 </script>
 
 # Decision records

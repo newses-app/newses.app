@@ -1,8 +1,7 @@
 node_modules/
 # The app repository's docs, pulled at build time (pnpm docs:pull).
 /app-docs/
-.vitepress/cache/
-.vitepress/dist/
+/dist/
 # The AWS deployment config, kept in SSM (see AGENTS.md).
 /infra/deploy.config.json
 /infra/cdk.out/

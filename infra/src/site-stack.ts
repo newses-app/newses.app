@@ -21,7 +21,7 @@ import { siteRoutes } from './site-routes.ts';
 
 export interface SiteStackProps extends StackProps {
   stage: SiteStageConfig;
-  /** Built site; defaults to `.vitepress/dist`. */
+  /** Built site; defaults to `dist`. */
   siteDir?: string;
 }
 
@@ -32,7 +32,7 @@ export class SiteStack extends Stack {
   constructor(scope: Construct, id: string, props: SiteStackProps) {
     super(scope, id, props);
     const { stage } = props;
-    const siteDir = props.siteDir ?? join(REPO_ROOT, '.vitepress/dist');
+    const siteDir = props.siteDir ?? join(REPO_ROOT, 'dist');
 
     const bucket = new s3.Bucket(this, 'Site', {
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
@@ -104,7 +104,7 @@ export class SiteStack extends Stack {
       })),
     });
 
-    // VitePress fingerprints assets/, so they are immutable, and old ones stay for pages still
+    // The build fingerprints assets/, so they are immutable, and old ones stay for pages still
     // open on the previous build; everything else is revalidated, and pruned.
     const assets = new s3deploy.BucketDeployment(this, 'DeployAssets', {
       sources: [s3deploy.Source.asset(join(siteDir, 'assets'))],
