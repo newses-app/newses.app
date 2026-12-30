@@ -15,7 +15,7 @@ Each installed plugin shows its name, version, package, and what it does:
 - "Approved hosts" are the only hosts the plugin may send data to, and so the only hosts its address settings may point at. It suggests the hosts the plugin asks for; add others, such as the host of a webhook, as host names (`api.netlify.com`). A host on a private network, such as a service on the Docker network, also needs the operator to list it in [`PLUGIN_TRUSTED_HOSTS`](./self-hosting#configuration).
 - Its settings, if it has any, are saved with "Save". A plugin can't be turned on until its required settings are set.
 
-Changes are recorded in the [audit log](./self-hosting#monitoring) as `plugin_updated`, with the names of changed settings but never their values.
+Changes are recorded in the [audit log](./self-hosting#monitoring) as "Plugin settings changed", with the names of changed settings but never their values.
 
 ## For yourself
 
