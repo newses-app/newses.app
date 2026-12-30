@@ -17,7 +17,7 @@ Get them from [Download](/download), which also lists each file's SHA-256, or fr
 | | Zip | Runs without installing |
 | Linux (x64) | deb | For Debian and Ubuntu: `sudo apt install ./newses-<version>-linux-amd64.deb` |
 | | AppImage | `chmod +x` it, then run it. On Ubuntu 24.04 and later, AppArmor stops its sandbox, so use the deb |
-| Android 7 and later | APK | Open it on the phone and allow installs from your browser when asked |
+| Android 8 and later | APK | Open it on the phone and allow installs from your browser when asked |
 
 ## Connect
 
